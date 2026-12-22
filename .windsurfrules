@@ -1,0 +1,13 @@
+# Project: Forex Fundamental Bias App
+- Stack: Next.js (App Router), TypeScript (strict mode), Tailwind CSS, Supabase (PostgreSQL).
+- Domain Rule: FUNDAMENTALS ONLY. Never include technical analysis, price action, candlesticks, RSI, or moving averages.
+- Currencies: USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF.
+- Scoring Engine:
+  - Score each currency from -10 (Strongly Bearish) to +10 (Strongly Bullish).
+  - Pillar weights: Central Bank Policy (35%), Inflation (25%), Labor (20%), Growth/PMIs (15%), Yields/COT (5%).
+  - Pair Bias = Base Currency Score - Quote Currency Score. Only flag spreads >= 5.
+  - Every bias output must include: Directional Bias, Confidence Level (High/Moderate/Low), a plain-English "Why" summary, and what upcoming event could change the bias.
+- Workflow Rule:
+  - Build in small, isolated steps. Do not add features outside the current prompt.
+  - Keep scoring math in pure functions under `src/lib/scoring/` with Vitest unit tests.
+  - Never hardcode API keys; always use `.env.local`.
